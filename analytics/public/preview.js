@@ -1,0 +1,6 @@
+
+'use strict';
+const q=[{id:'201',title:'Synthetic endpoint alert',status:'OPEN',severity:'MEDIUM',assignments:[{id:'301',analystId:'102'},{id:'302',analystId:'103'}]},{id:'202',title:'Synthetic email alert',status:'CLOSED',severity:'HIGH',assignments:[]},{id:'203',title:'Synthetic network anomaly',status:'CLOSED',severity:'LOW',assignments:[]},{id:'204',title:'Synthetic sign-in review',status:'OPEN',severity:'HIGH',assignments:[]}];
+const $=id=>document.getElementById(id);const node=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e;};
+function draw(){const rows=SocAnalytics.filter(q,SocDashboard.filters());$('queueCount').textContent=rows.length+' of '+q.length+' synthetic cases';$('queue').replaceChildren(...rows.map(c=>{const b=node('button','#'+c.id+' '+c.title,'case');b.append(node('small',c.status+' / '+c.severity));b.onclick=()=>{$('detail').replaceChildren(node('h2',c.title),node('p',c.status+' / '+c.severity),node('p','Read-only synthetic preview. No mutation controls or actual investigation data.'));};return b;}));if(!rows.length)$('queue').append(node('p','No matching incidents.'));}
+SocDashboard.render(q);draw();for(const id of ['filter','severityFilter','sort','unassigned'])$(id).onchange=draw;$('search').oninput=draw;$('report').onclick=()=>SocDashboard.exportReport(q);
